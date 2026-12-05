@@ -68,8 +68,23 @@
         const rest = folded.replace(c[1], ' ');
         m = rest.match(/\bbook (\w+)\D{0,12}?(\d+)\b/);
         if (m) return [{ collection: c[0], book: m[1], inBook: m[2] }, rest.replace(m[0], '').replace(/\bhadith\b/g, ' ').trim()];
-        m = rest.match(/(?<![a-z0-9])(\d+) ?([a-z])?(?![a-z0-9])/);
-        return m ? [{ collection: c[0], number: +m[1], letter: m[2] || null }, rest.replace(m[0], '').trim()] : null;
+        // The number must follow the collection, with at most "hadith" or "no" between: "a muslim who prays 5 times a
+        // day" is a description, not Muslim 5.
+        const named = folded.match(c[1]), tail = folded.slice(named.index + named[0].length);
+        m = tail.match(/(?<![a-z0-9])(\d+) ?([a-z])?(?![a-z0-9])/);
+        if (!m || !/^((hadith|no|number|num|ref|حديث|رقم)\s*)*$/.test(tail.slice(0, m.index).trim())) return null;
+        return [{ collection: c[0], number: +m[1], letter: m[2] || null }, (folded.slice(0, named.index) + ' ' + tail.slice(0, m.index) + tail.slice(m.index + m[0].length)).split(' ').filter(Boolean).join(' ')];
+    }
+    // The first cap of sorted. A cut inside a run of tied narrations spreads its places evenly over the run instead of
+    // giving them to the lowest ids: a common word ("prayer") ties thousands, and the lowest ids are all Bukhari.
+    function spreadCut(sorted, ranking, cap) {
+        if (sorted.length <= cap) return sorted;
+        const edge = sorted[cap - 1], start = sorted.findIndex(d => ranking(d, edge) === 0);
+        let end = cap;
+        while (end < sorted.length && ranking(sorted[end], edge) === 0) end++;
+        if (end === cap) return sorted.slice(0, cap);
+        const room = cap - start, tied = end - start;
+        return sorted.slice(0, start).concat(Array.from({ length: room }, (_, i) => sorted[start + Math.floor(i * tied / room)]));
     }
     class SearchEngine {
         constructor(db, labels = {}, taxonomy = { topics: [], situations: [] }, legacy = {}) {
@@ -139,7 +154,8 @@
         }
         query(text) {
             if (isArabic(text)) {
-                const words = foldArabic(text).split(' ').filter(Boolean);
+                // Arabic letter runs only: "؟" or a Latin word kept as a term matched nothing and marked every result "Closest".
+                const words = foldArabic(text).match(/[ء-ي]+/g) || [];
                 return { table: 'ar', words: [], corrections: {}, terms: unique(words).slice(0, 12).map(word => ({ word, alts: [{ text: word, weight: 1 }, { text: word.startsWith('ال') && word.length > 3 ? word.slice(2) : 'ال' + word, weight: .8 }] })), phrases: this.phrases(words) };
             }
             const words = englishWords(foldEnglish(text)), corrections = {};
@@ -208,7 +224,8 @@
         }
         rank(query, conditions, limit) {
             const cov = this.coverage(query), lead = conditions || cov.share, near = this.near(query);
-            const candidates = [...this.refs.keys()].filter(d => lead[d] > 0).sort((a, b) => lead[b] - lead[a] || cov.share[b] - cov.share[a] || (near.get(b) || 0) - (near.get(a) || 0)).slice(0, 300);
+            const ranking = (a, b) => lead[b] - lead[a] || cov.share[b] - cov.share[a] || (near.get(b) || 0) - (near.get(a) || 0);
+            const candidates = spreadCut([...this.refs.keys()].filter(d => lead[d] > 0).sort(ranking), ranking, 300);
             if (!candidates.length) return [];
             const bm = this.bm25(query, candidates, cov.idf);
             return candidates.map(doc => ({ doc, mask: cov.mask[doc], score: (conditions ? conditions[doc] * 1000 : 0) + (bm.get(doc) || 0) * cov.share[doc] ** .5 * (1 + 2 * (near.get(doc) || 0)) * this.prior(doc) })).sort((a, b) => b.score - a.score || a.doc - b.doc).slice(0, limit);
