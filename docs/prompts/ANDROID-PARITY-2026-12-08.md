@@ -8,7 +8,7 @@ Bring the website (`C:\Users\aarah\Hadith-Pull`) to parity with the Android app 
 
 Port these, checking first whether each one applies on the web (some Android bugs may not exist here; say so rather than inventing work):
 
-1. **The Sunnah.com link says just "Sunnah.com"** (with its external-link icon), not "View on Sunnah.com", on the reference card. Arabic mode keeps its own label. Change only that card label: leave the privacy page and exported library files as they are.
+1. **The Sunnah.com link says just "Sunnah.com"** (with its external-link icon), not "View on Sunnah.com", on the reference card. Arabic mode keeps its own label. Change only that card label: leave the privacy page and exported library files as they are. The link's text is the same size as the topics or chapter beside it (13 sp on Android, was 12). The grade pill is a step larger (text 11.5 to 12.5 sp, a little more padding, a larger dot); match the web pill's proportions to that.
 2. **Topics in place of the chapter on the reference card** (owner ruling, 2026-12-08). The slot left of the Sunnah.com link shows the narration's topics, not the chapter:
    - Only topics that are on-screen category tiles, using their short (eyebrow) names, sorted by how few narrations the topic has (most specific first), no duplicate names.
    - One line only, kept short. Show 1 name, or 2 joined by " · " when the two together are 26 characters or fewer. Keep the 26 limit even though the link is shorter now (owner). The line must always show whole names, never cut off with dots; a test checks every narration's line fits in 26 characters.
