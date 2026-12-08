@@ -519,7 +519,7 @@ body:has(.about-page:not([hidden]):not([style*="position"])) > .site-footer { di
 
     --shell: min(1180px, 100% - 3rem);
     --content: 720px;
-    --header-h: 56px;
+    --header-h: 64px;
     --tabbar-h: 0px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -736,6 +736,20 @@ html.dark #stars { opacity: 1; }
 
 .logo-mark { display: grid; place-items: center; flex: none; }
 .logo-mark img { display: block; object-fit: contain; }
+
+@media (min-width: 721px) {
+    .site-header .brand { gap: 10px; }
+    .site-header .logo-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        overflow: hidden;
+        background: #f6f2ea;
+        border: 1px solid var(--border-strong);
+    }
+    .site-header .logo-mark img { width: 21.66px; height: 21.66px; }
+    html[data-look] .site-header .logo-mark { border-radius: var(--radius-sm); }
+}
 
 .site-nav {
     position: relative;

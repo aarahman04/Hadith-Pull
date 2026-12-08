@@ -267,6 +267,8 @@ a differently encoded source text and a suitable font.
 
 ## Design
 
+See the [8 December header and favicon notes](docs/WEB-HEADER-AND-FAVICON-2026-12-08.md) for the current icons and header dimensions.
+
 - **English** — Cormorant Garamond, a serif that stays readable at size
 - **Arabic narration** — Scheherazade New (Clear); Noto Naskh Arabic for the header's ع
 - **Interface** — Inter

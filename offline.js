@@ -1,7 +1,7 @@
 const OFFLINE_DATA_CACHE = 'hadith-pull-data-5feebbb3';
-const OFFLINE_SHELL_CACHE = 'hadith-pull-shell-20261208-v2-13';
-const OFFLINE_META_CACHE = 'hadith-pull-meta-20261208-v2-13';
-const OFFLINE_VERSION = '20261208-v2-13';
+const OFFLINE_SHELL_CACHE = 'hadith-pull-shell-20261208-v2-14';
+const OFFLINE_META_CACHE = 'hadith-pull-meta-20261208-v2-14';
+const OFFLINE_VERSION = '20261208-v2-14';
 const OFFLINE_SHELL = [
     '/', '/index.html', '/about.html', '/bookmarks.html', '/contact.html', '/privacy.html',
     '/licenses.html', '/whats-new.html', '/h/', '/style.css', '/script.js', '/card.js',
@@ -9,7 +9,7 @@ const OFFLINE_SHELL = [
     '/categories.html', '/search.html', '/parity-core.js', '/topics.js', '/search.js', '/search-engine.js',
     '/search-worker.js', '/reports.js', '/occasions.js', '/daily.js', '/updates.js', '/narrators.js',
     '/vendor/sqljs/sql-wasm.js', '/vendor/sqljs/sql-wasm.wasm', '/vendor/sqljs/LICENSE', '/vendor/material-icons/LICENSE',
-    '/favicons/site.webmanifest', '/favicons/favicon.ico', '/favicons/favicon.svg',
+    '/favicons/site.webmanifest', '/favicons/favicon.ico', '/favicons/favicon.svg', '/favicons/header-mark.svg',
     '/favicons/favicon-96x96.png', '/favicons/apple-touch-icon.png',
     '/favicons/web-app-manifest-192x192.png', '/favicons/web-app-manifest-512x512.png',
     '/fonts/inter_var.ttf', '/fonts/cormorant_garamond_var.ttf', '/fonts/amiri_regular.ttf',
