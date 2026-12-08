@@ -1,7 +1,7 @@
 const OFFLINE_DATA_CACHE = 'hadith-pull-data-5feebbb3';
-const OFFLINE_SHELL_CACHE = 'hadith-pull-shell-20261205-v2-11';
-const OFFLINE_META_CACHE = 'hadith-pull-meta-20261205-v2-11';
-const OFFLINE_VERSION = '20261205-v2-11';
+const OFFLINE_SHELL_CACHE = 'hadith-pull-shell-20261208-v2-13';
+const OFFLINE_META_CACHE = 'hadith-pull-meta-20261208-v2-13';
+const OFFLINE_VERSION = '20261208-v2-13';
 const OFFLINE_SHELL = [
     '/', '/index.html', '/about.html', '/bookmarks.html', '/contact.html', '/privacy.html',
     '/licenses.html', '/whats-new.html', '/h/', '/style.css', '/script.js', '/card.js',

@@ -1,7 +1,7 @@
 const DATA_CACHE = 'hadith-pull-data-5feebbb3';
-const SHELL_CACHE = 'hadith-pull-shell-20261205-v2-11';
-const META_CACHE = 'hadith-pull-meta-20261205-v2-11';
-const RELEASE = '20261205-v2-11';
+const SHELL_CACHE = 'hadith-pull-shell-20261208-v2-13';
+const META_CACHE = 'hadith-pull-meta-20261208-v2-13';
+const RELEASE = '20261208-v2-13';
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 // Corpus shards are kept per dataset ID; an older dataset's copy is never read again.

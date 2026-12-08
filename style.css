@@ -519,7 +519,7 @@ body:has(.about-page:not([hidden]):not([style*="position"])) > .site-footer { di
 
     --shell: min(1180px, 100% - 3rem);
     --content: 720px;
-    --header-h: 64px;
+    --header-h: 56px;
     --tabbar-h: 0px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -724,7 +724,7 @@ html.dark #stars { opacity: 1; }
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 
     font-weight: 500;
     font-size: min(1rem, 16px);
@@ -734,25 +734,8 @@ html.dark #stars { opacity: 1; }
     white-space: nowrap;
 }
 
-.logo-mark {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    overflow: hidden;
-
-    /* Parchment in both themes: the logo's dark green disappears on the
-       dark background otherwise. */
-    background: #f6f2ea;
-    border: 1px solid var(--border-strong);
-}
-
-.logo-mark img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-}
+.logo-mark { display: grid; place-items: center; flex: none; }
+.logo-mark img { display: block; object-fit: contain; }
 
 .site-nav {
     position: relative;
@@ -2882,7 +2865,7 @@ form .btn-primary { justify-self: start; }
 @media (max-width: 720px) {
     :root {
         --shell: calc(100% - 32px);
-        --header-h: 56px;
+        --header-h: 50px;
         --tabbar-h: calc(64px + env(safe-area-inset-bottom));
     }
 
@@ -3391,7 +3374,6 @@ html[data-look="mushaf"] .brand { font-family: var(--font-serif); font-weight: 6
 html[data-look="mihrab"] .brand { font-family: var(--font-serif); font-weight: 600; font-style: italic; font-size: 1.25rem; }
 html[data-look="iznik"] .brand, html[data-look="riyad"] .brand { font-weight: 700; }
 html[data-look="kufic"] .brand { font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
-html[data-look] .logo-mark { border-radius: var(--radius-sm); }
 
 /* Primary actions in each look's own colour; the manuscript's is a gilded panel. */
 html[data-look] .btn-primary { background: var(--primary); color: var(--on-primary); }
